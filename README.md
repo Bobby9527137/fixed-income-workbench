@@ -1,8 +1,8 @@
 # 固收工作台（macOS）
 
-把十二个固定收益小工具收进一个本地入口：一次双击、一个页面、统一启停。
+把十三个固定收益小工具收进一个本地入口：一次双击、一个页面、统一启停。
 
-> **直接下载：** [固收工作台 v0.2.4 · macOS (Apple Silicon)](https://github.com/Bobby9527137/fixed-income-workbench/releases/tag/v0.2.4)
+> **直接下载：** [固收工作台 v0.2.5 · macOS (Apple Silicon)](https://github.com/Bobby9527137/fixed-income-workbench/releases/tag/v0.2.5)
 
 | 工具 | 作用 |
 |---|---|
@@ -18,6 +18,7 @@
 | 国债期货基差 | CTD 基差、净基差、IRR、DV01 对冲手数 |
 | 投标/中标统计 | 按债券汇总投标量、加权利率、中标率 |
 | 交易要素提取 | 交易聊天文本 → 结构化台账 + Excel |
+| 结算金额文本输出 | 询价行 + 万得持有期结果 → 成交文本 |
 
 ## 特点
 
@@ -27,14 +28,14 @@
 - **环境自愈**：依赖缺失或损坏时自动重建，不需要手动 pip。
 - **零框架前端**：原生 HTML/CSS/JS，无 CDN、无网络字体、无构建步骤。
 - **工作台本体只用 Python 标准库**。
-- **常用工具优先**：左侧只放 6 个常用工具，右侧上半显示「运行中」，下半收纳其余工具。
+- **常用工具优先**：左侧只放 7 个常用工具，右侧上半显示「运行中」，下半收纳其余工具。
 - **随机示例**：每个工具都能一键生成随机输入并自动跑一遍，用来检查输出是否正常。
 - **自检与报告**：工作台和每个工具都有自检；能自动修的立即修，修不了的在本地生成标准报告，你确认后再转发。
 - **自动更新**：启动后检查 GitHub Release，版本号旁显示「暂无更新 / 有新版本」；确认后下载增量包覆盖并重启。
 
 ## 下载与运行
 
-1. 从 **[Releases](https://github.com/Bobby9527137/fixed-income-workbench/releases/latest)** 下载 `fixed-income-workbench-macOS-arm64-v0.2.4.zip`。
+1. 从 **[Releases](https://github.com/Bobby9527137/fixed-income-workbench/releases/latest)** 下载 `fixed-income-workbench-macOS-arm64-v0.2.5.zip`。
 2. 解压到本地目录（桌面、「应用程序」等均可）。
 3. 首次运行：在 Finder 里**右键** `启动工作台.command` → **打开** → 再点一次**打开**。
 4. 首次启动会解压内置 Python 并创建运行环境，约 1–3 分钟；之后双击秒开。
@@ -49,20 +50,20 @@
 
 1. 退出工作台。
 2. 从 Releases 下载对应平台的增量包：
-   - macOS：`fixed-income-workbench-update-v0.2.4.zip`（约 32 KB）
-   - Windows：`fixed-income-workbench-update-windows-x64-v0.2.4.zip`（约 32 KB）
+   - macOS：`fixed-income-workbench-update-v0.2.5.zip`（约 44 KB）
+   - Windows：`fixed-income-workbench-update-windows-x64-v0.2.5.zip`（约 35 KB）
 3. 解压后把文件拖进原来的工作台文件夹，选择「替换 / 合并」。
 4. 重新双击 `启动工作台.command`（Windows 双击 `启动工作台.bat`）。
 
 `runtime/` 会保留，内置 Python 和依赖不需要重装。详见 [docs/更新说明.md](docs/更新说明.md)。
 
 > **注意**：v0.2.2 / v0.2.3 的下载逻辑走 `github.com`，在部分网络下无法下载更新包。
-> 如果你现在装的是这两个版本，请先手动下载 v0.2.4 完整包覆盖安装一次；之后自动更新即可正常工作。
-> v0.2.4 改用 GitHub API 资产端点下载，并支持 Windows 自动重启。
+> 如果你现在装的是这两个版本，请先手动下载 v0.2.5 完整包覆盖安装一次；之后自动更新即可正常工作。
+> v0.2.4 起改用 GitHub API 资产端点下载，并支持 Windows 自动重启。
 
 ## 仓库内容
 
-本仓库是 **macOS 发行版的源码快照**，包含工作台与十二个工具的源码、macOS 启动器、依赖钉版和文档。
+本仓库是 **macOS 发行版的源码快照**，包含工作台与十三个工具的源码、macOS 启动器、依赖钉版和文档。
 
 **不包含**（都在 Release 压缩包里）：
 
@@ -75,7 +76,7 @@
 ├── 启动工作台.command        # macOS 双击入口
 ├── 诊断报告.command          # 一键生成诊断报告
 ├── start.py                  # 单实例 / 端口 / 信号 / 桌面快捷方式
-├── tools.json                # 十二个工具与环境配置
+├── tools.json                # 十三个工具与环境配置
 ├── workbench/                # 工作台本体
 ├── 境内债制表工具/
 ├── bidbook_tool/             # 投标簿记提取 + 报价要素生成
@@ -97,6 +98,7 @@
 | 报价要素生成 | 8766 |
 | WACC 批量计算 | 8512 |
 | 上市要素整理 | 8513 |
+| 结算金额文本输出 | 8521 |
 | 债券计算器 | 8514 |
 | 回购/资金计算器 | 8515 |
 | 现金流/付息日历 | 8516 |
@@ -109,7 +111,7 @@
 
 ## 单独运行某个工具
 
-十二个工具都可以脱离工作台单独启动，例如：
+十三个工具都可以脱离工作台单独启动，例如：
 
 ```bash
 # 上市要素整理（纯标准库，零依赖）
@@ -120,6 +122,9 @@ cd bidbook_tool && bash run.sh
 
 # 报价要素生成
 cd bidbook_tool && python3 quote_line.py --port 8766
+
+# 结算金额文本输出（纯标准库，零依赖）
+cd 结算金额文本输出 && python3 app.py --port 8521
 
 # Streamlit 工具
 cd 境内债制表工具 && python3 -m streamlit run scripts/app.py

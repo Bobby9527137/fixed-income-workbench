@@ -171,6 +171,23 @@
       "dirs": {}
     },
     {
+      "id": "settlementtext",
+      "name": "结算金额文本输出",
+      "desc": "询价行 + 万得持有期结果 → 成交文本（纯本地文本处理）",
+      "root": "./结算金额文本输出",
+      "kind": "python-entry",
+      "entry": "app.py",
+      "args": [
+        "--port",
+        "{port}",
+        "--no-browser"
+      ],
+      "environment": "stdlib",
+      "port": 8521,
+      "healthPath": "/api/health",
+      "dirs": {}
+    },
+    {
       "id": "bondcalc",
       "name": "债券计算器",
       "primary": false,

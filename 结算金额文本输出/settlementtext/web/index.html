@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>结算金额文本输出</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>结算金额文本输出</h1>
+      <p class="sub">询价行 + 万得持有期结果 → 成交文本。纯本地文本处理，不联网。</p>
+    </div>
+    <span class="badge">本地运行 · 不联网</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>询价行</h2>
+        <div class="actions">
+          <button id="quote-sample" class="ghost" type="button">示例</button>
+          <button id="quote-clear" class="ghost" type="button">清空</button>
+        </div>
+      </div>
+      <textarea id="quote" spellcheck="false" rows="6"
+        placeholder="整行原样粘贴，例如：&#10;(4.23Y  2528003.IB  25江苏债18  1.628  2E  11月12日+1  华泰证券 出给 招商银行)"></textarea>
+      <p class="hint">只去掉括号；双空格、简称和顺序都原样保留。</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>万得结果</h2>
+        <div class="actions">
+          <button id="wind-sample" class="ghost" type="button">示例</button>
+          <button id="wind-clear" class="ghost" type="button">清空</button>
+        </div>
+      </div>
+      <textarea id="wind" spellcheck="false" rows="10"
+        placeholder="把万得持有期计算器的结果整段粘到这里，只取「买入总额」后面那个数。"></textarea>
+      <p class="hint">抓不到「买入总额」会直接提示，不会拿别的数字顶替。</p>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-head">
+        <h2>成交文本</h2>
+        <div class="actions">
+          <button id="copy" class="primary" type="button" disabled>复制</button>
+        </div>
+      </div>
+      <pre id="output" class="output" aria-live="polite"></pre>
+      <p id="meta" class="meta"></p>
+      <div id="error" class="error" hidden></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    只在本机运行，不访问网络；金额只从「买入总额」读取，不猜、不替代。
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
